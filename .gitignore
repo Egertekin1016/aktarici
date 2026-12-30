@@ -1,0 +1,10 @@
+# İmza anahtarı: asla yüklenmez
+*.keystore
+*.jks
+
+# Derlenen uygulama: Releases sayfasına yüklenir
+*.apk
+*.idsig
+
+__pycache__/
+/ekran_goruntuleri/
