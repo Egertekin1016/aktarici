@@ -1,5 +1,5 @@
 # Aktarıcı · © 2026 Ege Ertekin · GPL-3.0
-"""README görselleri için video oynatıcı görünümünde özgün bir manzara çizer. Gerekenler: Pillow, numpy."""
+"""README görseli için video oynatıcı görünümünde özgün bir manzara çizer. Gerekenler: Pillow, numpy."""
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 W, H, HZ = 1920, 1080, 640  # HZ: ufuk
