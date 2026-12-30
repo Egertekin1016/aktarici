@@ -13,7 +13,7 @@ Telefona uygulama kurmak gerekmez, görüntü ev ağından dışarı çıkmaz.
 
 ### [⬇ Aktarıcı'yı indir](https://github.com/Egertekin1016/aktarici/releases/latest/download/Aktarici.apk)
 
-<img src="docs/bekleme.png" width="720" alt="Aktarıcı'nın üç adımı gösteren bekleme ekranı">
+<img src="docs/tanitim.gif" width="480" alt="iPhone'da Ekran Yansıtma'ya dokunup TV'yi seçince telefon ekranının TV'de açılması">
 
 </div>
 
@@ -28,6 +28,8 @@ iPhone ekranını Android TV'ye yansıtan uygulamaların çoğu ya paralı ya da
 3. Listeden TV'nin adını seç.
 
 Kumandada **OK** ayarları açar, **Geri** yansıtmayı bitirir.
+
+<img src="docs/bekleme.png" width="720" alt="Aktarıcı'nın üç adımı gösteren bekleme ekranı">
 
 ## Neler yapar
 
