@@ -5,7 +5,12 @@ import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.Service;
+import android.app.job.JobInfo;
+import android.app.job.JobParameters;
+import android.app.job.JobScheduler;
+import android.app.job.JobService;
 import android.content.BroadcastReceiver;
+import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -27,6 +32,15 @@ public final class WaitService extends Service implements Sink {
     public static final class Starter extends BroadcastReceiver {
         @Override public void onReceive(Context c, Intent i) { if (background(c)) start(c); }
     }
+    /** Yedek: TV'nin temizleyicisi hizmeti kapattiysa 15 dakikada bir geri getirir. */
+    public static final class Watch extends JobService {
+        @Override public boolean onStartJob(JobParameters p) { if (self == null && background(this)) WaitService.start(this); return false; }
+        @Override public boolean onStopJob(JobParameters p) { return false; }
+    }
+    private void watch() {
+        JobScheduler js = (JobScheduler) getSystemService(JOB_SCHEDULER_SERVICE);
+        if (js.getAllPendingJobs().isEmpty()) js.schedule(new JobInfo.Builder(1, new ComponentName(this, Watch.class)).setPeriodic(15 * 60_000L).setPersisted(true).build());
+    }
     static SharedPreferences prefs(Context c) { return c.getSharedPreferences("ayar", MODE_PRIVATE); }
     static boolean background(Context c) { return prefs(c).getBoolean("arka", true); }
     static void start(Context c) {
@@ -35,17 +49,23 @@ public final class WaitService extends Service implements Sink {
     }
 
     @Override public IBinder onBind(Intent i) { return null; }
-    @Override public int onStartCommand(Intent i, int f, int id) { return START_STICKY; }
+    @Override public int onStartCommand(Intent i, int f, int id) { front(); return START_STICKY; }
 
-    @Override public void onCreate() {
-        super.onCreate();
+    /** Kalici hizmet ol. TCL bunu kendiliginden baslayan uygulamaya yasaklar, elle acilinca izin verir; o yuzden her baslatmada denenir. */
+    private void front() {
         Notification.Builder b;
         if (Build.VERSION.SDK_INT >= 26) {
             getSystemService(NotificationManager.class).createNotificationChannel(new NotificationChannel("bekle", "Arka planda bekleme", NotificationManager.IMPORTANCE_MIN));
             b = new Notification.Builder(this, "bekle");
         } else b = new Notification.Builder(this);
         startForeground(1, b.setSmallIcon(R.drawable.icon).setContentTitle(Signature.APP).setContentText("iPhone bağlantısı bekleniyor").build());
+    }
+
+    @Override public void onCreate() {
+        super.onCreate();
+        front();
         self = this;
+        watch();
         try {
             FairPlay.load(getAssets().open("fp.bin"));
             Log.i("Aktarici", FairPlay.maker);
@@ -70,6 +90,9 @@ public final class WaitService extends Service implements Sink {
         self = null;
         if (discovery != null) discovery.stop();
         final Server s = server; server = null;
+        if (s != null) s.closeDoor();
+        // Sistem durdurduysa (kullanici degil) yeniden basla: Android, geri getirdigi hizmeti uygulama bosta diye durduruyor
+        if (background(this)) { Log.i("Aktarici", "hizmet durduruldu, yeniden basliyor"); start(this); }
         if (s != null) new Thread(new Runnable() { @Override public void run() { s.stop(); } }).start();
     }
     static final String IDLE = "Hazır, iPhone bekleniyor";

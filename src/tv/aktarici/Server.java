@@ -47,6 +47,8 @@ final class Server {
         try { server.close(); } catch (IOException e) { /* kapaniyor */ }
         disconnect();
     }
+    /** Yalniz kapiyi kapatir; ayni port hemen yeniden kullanilabilsin. */
+    void closeDoor() { running = false; try { server.close(); } catch (IOException e) { /* kapaniyor */ } }
     void disconnect() { Session s = active; if (s != null) s.close(); }
 
     private void acceptLoop() {

@@ -67,7 +67,7 @@ adb shell appops set tv.aktarici SYSTEM_ALERT_WINDOW allow
 - Netflix ve Apple TV gibi korumalı içerikler yansımaz.
 - Yalnızca ekran yansıtma desteklenir. Ekransız müzik gönderme ve H.265 yok.
 - TCL Smart TV Pro (Android 11) üzerinde denendi. Başka TV'lerde sonuç değişebilir.
-- Bazı TV'ler arka plandaki uygulamaları kapatır. TV listede görünmezse Aktarıcı'yı bir kez aç.
+- Bazı TV'ler arka plandaki uygulamaları kapatır. Aktarıcı kapatılınca kendini yeniden başlatır, yine de TV listede görünmezse bir kez aç. TCL'de otomatik başlatmayı Güvenlik uygulamasındaki **İzin Koruması → Otomatik Başlatma İzni** yönetir.
 
 ## Kaynaktan derleme
 

@@ -284,7 +284,8 @@ public final class MainActivity extends Activity implements Sink, SurfaceHolder.
         super.onStart();
         WaitService.screen = this;
         WaitService w = WaitService.self;
-        if (w == null) WaitService.start(this); else status.setText(w.status);
+        if (w != null) status.setText(w.status);
+        WaitService.start(this);
         ui.post(tick);
     }
     @Override protected void onStop() {
